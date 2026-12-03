@@ -4,6 +4,10 @@ A lightweight, responsive system monitoring dashboard built with vanilla **HTML5
 
 > **Note:** All resource metrics are simulated in the browser (`script.js`) for UI and analytics demonstration rather than reading live host OS telemetry.
 
+## Preview
+
+![System Monitor Dashboard](assets/screenshot.png)
+
 ## Features
 
 - **Real-Time Simulated Telemetry:** Updates CPU, RAM (`16 GB` default), and Storage (`512 GB` default) every `1.5` seconds with realistic fluctuations and periodic load spikes.
@@ -27,10 +31,12 @@ Configured in `THRESHOLDS` inside [`script.js`](script.js):
 
 ```text
 System-monitor/
-├── index.html   # Semantic dashboard layout, metric cards, and alert container
-├── style.css    # Dark glassmorphic theme, status classes, animations, and responsive grid
-├── script.js    # Metric simulation, threshold evaluation, insights, and toast alert logic
-└── README.md    # Project documentation
+├── assets/
+│   └── screenshot.png   # Dashboard preview screenshot
+├── index.html           # Semantic dashboard layout, metric cards, and alert container
+├── style.css            # Dark glassmorphic theme, status classes, animations, and responsive grid
+├── script.js            # Metric simulation, threshold evaluation, insights, and toast alert logic
+└── README.md            # Project documentation
 ```
 
 ## Getting Started
