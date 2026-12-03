@@ -26,13 +26,13 @@
 
 body {
     font-family: 'Inter', sans-serif;
-    background-color: var(--bg-dark);
     color: var(--text-primary);
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: radial-gradient(circle at 50% 0%, #1e1e2d 0%, var(--bg-dark) 50%);
+    overflow-x: hidden;
+    background: radial-gradient(circle at 50% 0%, #1e1e2d 0%, var(--bg-dark) 50%) var(--bg-dark);
 }
 
 .dashboard-container {
@@ -58,6 +58,7 @@ body {
     letter-spacing: -0.5px;
     background: linear-gradient(135deg, #fff 0%, #a5a5a5 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
@@ -75,6 +76,7 @@ body {
     padding: 0.5rem 1rem;
     border-radius: 50px;
     border: 1px solid var(--border-color);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
 }
 
@@ -84,7 +86,23 @@ body {
     border-radius: 50%;
     background-color: var(--color-good);
     box-shadow: 0 0 10px var(--color-good);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
     animation: pulse 2s infinite;
+}
+
+.status-dot.status-good {
+    background-color: var(--color-good);
+    box-shadow: 0 0 10px var(--color-good);
+}
+
+.status-dot.status-warning {
+    background-color: var(--color-warning);
+    box-shadow: 0 0 10px var(--color-warning);
+}
+
+.status-dot.status-critical {
+    background-color: var(--color-critical);
+    box-shadow: 0 0 10px var(--color-critical);
 }
 
 @keyframes pulse {
@@ -102,19 +120,40 @@ body {
     border: 1px solid var(--border-color);
     border-radius: 16px;
     padding: 1.5rem;
+    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    transition: all 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.insights-panel.status-warning {
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+.insights-panel.status-critical {
+    border-color: rgba(239, 68, 68, 0.35);
 }
 
 .insight-icon {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-shrink: 0;
     width: 48px;
     height: 48px;
     border-radius: 12px;
     background: rgba(99, 102, 241, 0.1);
     color: var(--color-accent);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.insights-panel.status-warning .insight-icon {
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--color-warning);
+}
+
+.insights-panel.status-critical .insight-icon {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--color-critical);
 }
 
 .insight-content h3 {
@@ -142,18 +181,39 @@ body {
     border: 1px solid var(--border-color);
     border-radius: 16px;
     padding: 1.75rem;
+    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.metric-card.status-warning {
+    border-color: rgba(245, 158, 11, 0.4);
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.1);
+}
+
+.metric-card.status-critical {
+    border-color: rgba(239, 68, 68, 0.4);
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.1);
 }
 
 .metric-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-    border-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.metric-card.status-warning:hover {
+    border-color: rgba(245, 158, 11, 0.6);
+    box-shadow: 0 10px 30px rgba(245, 158, 11, 0.18);
+}
+
+.metric-card.status-critical:hover {
+    border-color: rgba(239, 68, 68, 0.6);
+    box-shadow: 0 10px 30px rgba(239, 68, 68, 0.18);
 }
 
 .card-header {
@@ -171,6 +231,7 @@ body {
 .card-header .value {
     font-size: 1.5rem;
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 
 .progress-container {
@@ -187,7 +248,7 @@ body {
     width: 0%;
     border-radius: 50px;
     background: var(--color-good);
-    transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.5s ease;
+    transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.5s ease, box-shadow 0.5s ease;
     position: relative;
     box-shadow: 0 0 10px var(--glow-good);
 }
@@ -209,6 +270,7 @@ body {
     flex-direction: column;
     gap: 1rem;
     z-index: 100;
+    pointer-events: none;
 }
 
 .alert-toast {
@@ -221,6 +283,8 @@ body {
     border-radius: 8px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     min-width: 300px;
+    max-width: 380px;
+    pointer-events: auto;
     transform: translateX(120%);
     animation: slideIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
