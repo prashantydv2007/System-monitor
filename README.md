@@ -2,6 +2,8 @@
 
 A lightweight, responsive system monitoring dashboard built with vanilla **HTML5**, **CSS3**, and **JavaScript**. It simulates real-time **CPU**, **RAM**, and **Storage** usage, evaluates overall system health through an intelligent insight banner, and triggers dismissible toast alerts when resources enter critical thresholds.
 
+**Live Demo:** https://prashantydv2007.github.io/System-monitor/
+
 > **Note:** All resource metrics are simulated in the browser (`script.js`) for UI and analytics demonstration rather than reading live host OS telemetry.
 
 ## Preview
